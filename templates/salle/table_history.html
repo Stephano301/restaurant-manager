@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Historique - Table {{ table.numero }}{% endblock %}
+
+{% block content %}
+<a href="{% url 'salle:table_detail' table.pk %}" class="back-link">‹ Retour</a>
+
+<h1 class="page-title">Historique - Table {{ table.numero }}</h1>
+
+<div class="card">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Date & Heure</th>
+                <th>Action</th>
+                <th>Par</th>
+                <th>Détails</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for entree in historique %}
+                <tr>
+                    <td>{{ entree.modifie_a|date:"d/m/Y H:i" }}</td>
+                    <td>
+                        Passée à
+                           <span class="badge status-{{ entree.nouveau_statut }}">
+                                {{ entree.nouveau_statut }}
+                           </span>
+                    </td>
+                    <td>{{ entree.modifie_par.username|default:"Système" }}</td>
+                    <td>{{ entree.raison|default:"—" }}</td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="4">Aucun historique pour cette table.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="info-banner">
+    ℹ️ L'historique permet de suivre toutes les actions effectuées sur cette table.
+</div>
+{% endblock %}

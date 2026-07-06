@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}Tables hors service{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Tables hors service</h1>
+
+<div class="card">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>N° Table</th>
+                <th>Localisation</th>
+                <th>Raison</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for table in tables %}
+                <tr>
+                    <td>{{ table.numero }}</td>
+                    <td>{{ table.zone.nom }}</td>
+                    <td>
+                        {% with dernier=table.historique.first %}
+                            {{ dernier.raison|default:"—" }}
+                        {% endwith %}
+                    </td>
+                    <td>
+                        <a href="{% url 'salle:table_change_status' table.pk %}" class="btn btn-primary btn-sm">Remettre en service</a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="4">Aucune table hors service.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="card mt-24">
+    <h2>Ajouter une table hors service</h2>
+    <form method="post" action="{% url 'salle:add_out_of_service' %}" class="out-of-service-form">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="table">Table</label>
+            <select name="table" id="table" class="form-input" required>
+                <option value="">Sélectionner une table</option>
+                {% for t in tables_disponibles %}
+                    <option value="{{ t.id }}">{{ t.numero }} ({{ t.zone.nom }})</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="raison">Raison</label>
+            <input type="text" name="raison" id="raison" class="form-input" placeholder="Ex: Chaise cassée, Maintenance..." required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+    </form>
+</div>
+{% endblock %}

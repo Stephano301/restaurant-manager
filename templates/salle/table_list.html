@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Liste des tables{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">Liste des tables</h1>
+        </div><a href="{% url 'salle:table_create' %}" class="btn btn-primary">+ Ajouter une table</a>
+
+<div class="card">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>N° Table</th>
+                <th>Capacité</th>
+                <th>État</th>
+                <th>Localisation</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for table in tables %}
+                <tr>
+                    <td>{{ table.numero }}</td>
+                    <td>{{ table.capacite }}</td>
+                    <td>
+                        <span class="badge status-{{ table.statut }}">{{ table.get_statut_display }}</span>
+                    </td>
+                    <td>{{ table.zone.nom }}</td>
+                    <td class="actions-cell">
+                        <a href="{% url 'salle:table_detail' table.pk %}" title="Voir">👁️</a>
+                        <a href="{% url 'salle:table_change_status' table.pk %}" title="Modifier">✏️</a>
+                        <a href="{% url 'salle:table_history' table.pk %}" title="Historique">🕒</a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="5">Aucune table enregistrée.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

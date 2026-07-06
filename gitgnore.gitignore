@@ -1,0 +1,19 @@
+# Environnement virtuel
+venv/
+.venv/
+
+# Base de données locale
+db.sqlite3
+
+# Fichiers Python compilés
+__pycache__/
+*.pyc
+
+# Configuration PyCharm
+.idea/
+
+# Fichiers statiques collectés (production)
+staticfiles/
+
+# Variables d'environnement sensibles (si tu en crées plus tard)
+.env

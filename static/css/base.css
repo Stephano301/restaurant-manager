@@ -1,0 +1,74 @@
+:root {
+    /* Couleurs principales */
+    --color-primary: #2f9e44;
+    --color-primary-dark: #237032;
+    --color-dark: #1a1d29;
+    --color-dark-light: #242938;
+    --color-bg: #f5f6fa;
+    --color-white: #ffffff;
+    --color-text: #222831;
+    --color-muted: #6c757d;
+    --color-border: #e2e5ec;
+
+    /* Couleurs des statuts de table */
+    --color-libre: #2f9e44;
+    --color-reservee: #f2b705;
+    --color-occupee: #2f80ed;
+    --color-nettoyer: #f2994a;
+    --color-hors-service: #e63946;
+
+    /* Espacements */
+    --radius: 10px;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-dark);
+}
+
+.btn-block {
+    width: 100%;
+}
+
+.alert {
+    padding: 10px 14px;
+    border-radius: var(--radius);
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+
+.alert-error {
+    background-color: #fdecea;
+    color: #b3261e;
+    border: 1px solid #f5c6c2;
+}

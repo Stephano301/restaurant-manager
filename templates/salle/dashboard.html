@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Tableau de bord{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Tableau de bord</h1>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-number">{{ count_libre }}</div>
+        <div class="stat-label libre">Tables libres</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ count_reservee }}</div>
+        <div class="stat-label reservee">Réservées</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ count_occupee }}</div>
+        <div class="stat-label occupee">Occupées</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ count_a_nettoyer }}</div>
+        <div class="stat-label nettoyer">À nettoyer</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ count_hors_service }}</div>
+        <div class="stat-label hors-service">Hors service</div>
+    </div>
+</div>
+
+<div class="dashboard-grid">
+    <div class="card">
+        <h2>Répartition des tables</h2>
+        <canvas id="statutsChart" width="260" height="260"></canvas>
+    </div>
+
+    <div class="card">
+        <h2>Activité récente</h2>
+        <ul class="activity-list">
+            {% for item in activites_recentes %}
+                <li>
+                    <strong>{{ item.modifie_a|date:"H:i" }}</strong>
+                    — Table {{ item.table.numero }} : {{ item.ancien_statut }} → {{ item.nouveau_statut }}
+                </li>
+            {% empty %}
+                <li>Aucune activité récente.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<script>
+    const ctx = document.getElementById('statutsChart');
+    new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Libres', 'Réservées', 'Occupées', 'À nettoyer', 'Hors service'],
+            datasets: [{
+                data: [{{ count_libre }}, {{ count_reservee }}, {{ count_occupee }}, {{ count_a_nettoyer }}, {{ count_hors_service }}],
+                backgroundColor: ['#2f9e44', '#f2b705', '#2f80ed', '#f2994a', '#e63946'],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            plugins: { legend: { position: 'bottom' } }
+        }
+    });
+</script>
+{% endblock %}

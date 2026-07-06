@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Changer l'état - Table {{ table.numero }}{% endblock %}
+
+{% block content %}
+<a href="{% url 'salle:table_detail' table.pk %}" class="back-link">‹ Retour</a>
+
+<h1 class="page-title">Changer l'état - Table {{ table.numero }}</h1>
+
+<div class="card form-card-narrow">
+    <div class="form-group">
+        <label>État actuel :</label>
+        <span class="badge status-{{ table.statut }}">{{ table.get_statut_display }}</span>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <h3 class="form-section-title">Nouvel état</h3>
+
+        <div class="radio-group">
+            {% for value, label in statuts %}
+                <label class="radio-option">
+                    <input type="radio" name="statut" value="{{ value }}"
+                           {% if value == table.statut %}checked{% endif %}>
+                    <span class="radio-dot status-{{ value }}"></span>
+                    {{ label }}
+                </label>
+            {% endfor %}
+        </div>
+
+        <div class="form-group mt-24">
+            <label for="raison">Notes (optionnel)</label>
+            <textarea name="raison" id="raison" class="form-input" rows="3" placeholder="Ajouter une note..."></textarea>
+        </div>
+
+        <div class="form-actions">
+            <a href="{% url 'salle:table_detail' table.pk %}" class="btn btn-outline">Annuler</a>
+            <button type="submit" class="btn btn-primary">Confirmer</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Table {{ table.numero }}{% endblock %}
+
+{% block content %}
+<a href="{% url 'salle:table_list' %}" class="back-link">‹ Retour</a>
+
+<div class="page-header">
+    <h1 class="page-title">Table {{ table.numero }}</h1>
+    <span class="badge status-{{ table.statut }}">{{ table.get_statut_display }}</span>
+</div>
+
+<div class="detail-grid">
+    <div class="card">
+        <h2>Informations</h2>
+        <dl class="info-list">
+            <dt>Numéro :</dt><dd>{{ table.numero }}</dd>
+            <dt>Capacité :</dt><dd>{{ table.capacite }} personnes</dd>
+            <dt>Localisation :</dt><dd>{{ table.zone.nom }}</dd>
+            <dt>État actuel :</dt><dd><span class="badge status-{{ table.statut }}">{{ table.get_statut_display }}</span></dd>
+            <dt>Dernière modification :</dt><dd>{{ table.updated_at|date:"d/m/Y H:i" }}</dd>
+        </dl>
+
+        {% if reservation_active %}
+        <h2 class="mt-24">Client actuel</h2>
+        <dl class="info-list">
+            <dt>Nom :</dt><dd>{{ reservation_active.nom_client }}</dd>
+            <dt>Téléphone :</dt><dd>{{ reservation_active.telephone_client }}</dd>
+            <dt>Nombre de personnes :</dt><dd>{{ reservation_active.nombre_personnes }}</dd>
+            {% if reservation_active.notes %}
+                <dt>Notes :</dt><dd>{{ reservation_active.notes }}</dd>
+            {% endif %}
+        </dl>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>Actions disponibles</h2>
+        <div class="action-buttons">
+            <a href="{% url 'salle:table_change_status' table.pk %}" class="btn btn-primary btn-block">Changer l'état</a>
+            <a href="{% url 'salle:table_history' table.pk %}" class="btn btn-outline btn-block">Voir l'historique</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

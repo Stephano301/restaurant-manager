@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block title %}Nouvelle réservation{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <a href="{% url 'salle:table_plan' %}" class="back-link">‹ Retour</a>
+</div>
+<h1 class="page-title">Nouvelle réservation</h1>
+
+<div class="card form-card">
+    <form method="post">
+        {% csrf_token %}
+
+        {% if form.errors %}
+            <div class="alert alert-error">Merci de corriger les erreurs ci-dessous.</div>
+        {% endif %}
+
+        <div class="form-row">
+            <div class="form-col">
+                <h3 class="form-section-title">Client</h3>
+
+                <div class="form-group">
+                    <label for="{{ form.nom_client.id_for_label }}">Nom complet</label>
+                    {{ form.nom_client }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.telephone_client.id_for_label }}">Téléphone</label>
+                    {{ form.telephone_client }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.client.id_for_label }}">Client existant (optionnel)</label>
+                    {{ form.client }}
+                </div>
+            </div>
+
+            <div class="form-col">
+                <h3 class="form-section-title">Détails de la réservation</h3>
+
+                <div class="form-group">
+                    <label for="{{ form.table.id_for_label }}">Table</label>
+                    {{ form.table }}
+                </div>
+
+                <div class="form-row-inline">
+                    <div class="form-group">
+                        <label for="{{ form.date_debut.id_for_label }}">Date et heure de début</label>
+                        {{ form.date_debut }}
+                    </div>
+                    <div class="form-group">
+                        <label for="{{ form.date_fin.id_for_label }}">Date et heure de fin</label>
+                        {{ form.date_fin }}
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.nombre_personnes.id_for_label }}">Nombre de personnes</label>
+                    {{ form.nombre_personnes }}
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="{{ form.notes.id_for_label }}">Notes (optionnel)</label>
+            {{ form.notes }}
+        </div>
+
+        <div class="form-actions">
+            <a href="{% url 'salle:table_plan' %}" class="btn btn-outline">Annuler</a>
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Plan du restaurant{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title">Plan du restaurant</h1>
+    <a href="{% url 'reservations:reservation_create' %}" class="btn btn-primary">+ Nouvelle réservation</a>
+</div>
+
+<div class="filter-bar">
+    <form method="get">
+        <select name="zone" class="form-select" onchange="this.form.submit()">
+            <option value="">Toutes les zones</option>
+            {% for zone in zones %}
+                <option value="{{ zone.id }}" {% if zone_selectionnee == zone.id|stringformat:"s" %}selected{% endif %}>
+                    {{ zone.nom }}
+                </option>
+            {% endfor %}
+        </select>
+    </form>
+</div>
+
+<div class="card">
+    <div class="plan-grid">
+        {% for table in tables %}
+            <a href="{% url 'salle:table_detail' table.pk %}" class="table-card status-{{ table.statut }}">
+                <span class="table-number">{{ table.numero }}</span>
+                <span class="table-status-label">{{ table.get_statut_display }}</span>
+            </a>
+        {% empty %}
+            <p>Aucune table dans cette zone.</p>
+        {% endfor %}
+    </div>
+
+    <div class="plan-legend">
+        <span class="legend-item"><span class="legend-dot status-libre"></span> Libre</span>
+        <span class="legend-item"><span class="legend-dot status-reservee"></span> Réservée</span>
+        <span class="legend-item"><span class="legend-dot status-occupee"></span> Occupée</span>
+        <span class="legend-item"><span class="legend-dot status-a_nettoyer"></span> À nettoyer</span>
+        <span class="legend-item"><span class="legend-dot status-hors_service"></span> Hors service</span>
+    </div>
+</div>
+{% endblock %}
